@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Élégance</title>
+<style>
+:root{--fond:#eef3f1;--carte:#fff;--texte:#14302b;--accent:#0f6b57;--or:#f2b705;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fond:#0f201d;--carte:#193530;--texte:#eef3f1;--accent:#5fd0b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.4 system-ui,sans-serif}
+header{background:#0f4d40;color:#fff;padding:28px 16px 22px;border-bottom:8px solid var(--or)}
+h1{margin:0;font-size:2rem}
+header p{margin:6px 0 0}
+main{max-width:600px;margin:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{background:var(--carte);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.photo{aspect-ratio:1;background:var(--accent);color:var(--carte);display:grid;place-items:center;font-size:3rem;font-weight:700;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h2{font-size:1rem;margin:10px 10px 0}
+.prix{margin:2px 10px 10px;font-weight:700;color:var(--accent);font-size:1.15rem}
+a{margin:auto 10px 10px;padding:10px;text-align:center;border-radius:8px;background:var(--or);color:#14302b;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="nom"></h1>
+  <p>Choisissez votre coiffure</p>
+</header>
+<main id="catalogue"></main>
+
+<script>
+// ===== MODIFIE ICI =====
+const SALON = "Salon Élégance";
+const WHATSAPP = ""; // ex : "226XXXXXXXX" (sans + ni espaces)
+const COIFFURES = [
+  { nom: "Dégradé", prix: 1000, photo: "degrade.jpg" },
+  { nom: "Barbe", prix: 500, photo: "barbe.jpg" },
+  { nom: "Tresses", prix: 3000, photo: "tresses.jpg" },
+  { nom: "Coupe enfant", prix: 700, photo: "enfant.jpg" }
+];
+// =======================
+
+document.getElementById("nom").textContent = SALON;
+document.title = SALON;
+const zone = document.getElementById("catalogue");
+
+COIFFURES.forEach(c => {
+  const carte = document.createElement("article");
+  carte.innerHTML = `<div class="photo">${c.nom[0]}<img src="${c.photo}" alt="${c.nom}" loading="lazy" onerror="this.remove()"></div>
+    <h2>${c.nom}</h2>
+    <p class="prix">${c.prix.toLocaleString("fr-FR")} FCFA</p>`;
+  if (WHATSAPP) {
+    const lien = document.createElement("a");
+    lien.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Bonjour, je voudrais : " + c.nom);
+    lien.textContent = "Réserver";
+    carte.appendChild(lien);
+  }
+  zone.appendChild(carte);
+});
+</script>
+</body>
+</html>
